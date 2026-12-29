@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://nextshadcn-starter.vercel.app">
+  <a href="">
     <img src="./public/images/assets/readme.jpg" alt="Preview">
   </a>
   <p></p>
