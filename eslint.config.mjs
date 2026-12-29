@@ -8,22 +8,25 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig(
-  globalIgnores(['.next/', '.vercel/', 'out/', 'public/', 'next-env.d.ts']),
+  globalIgnores(['.github/', '.next/', '.vercel/', 'out/', 'public/', 'next-env.d.ts']),
   eslint.configs.recommended,
   tseslint.configs.recommended,
   tseslint.configs.stylistic,
-  reactHooks.configs.flat.recommended,
   next.configs['core-web-vitals'],
   {
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
-    plugins: { perfectionist, 'unused-imports': unusedImports },
+    plugins: { perfectionist, 'react-hooks': reactHooks, 'unused-imports': unusedImports },
     rules: {
       // Lo reemplaza unused-imports, que además los borra con --fix
       '@typescript-eslint/no-unused-vars': 'off',
       'no-unused-vars': 'off',
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-empty-function': 'off',
       eqeqeq: ['error', 'always', { null: 'ignore' }],
+      '@next/next/no-img-element': 'off',
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
       'no-console': ['error', { allow: ['warn', 'error'] }],
       'unused-imports/no-unused-imports': 'error',
       'unused-imports/no-unused-vars': [
@@ -49,6 +52,10 @@ export default defineConfig(
         },
       ],
     },
+  },
+  {
+    files: ['**/scripts/**'],
+    rules: { 'no-console': 'off' },
   },
   {
     // Ampliar tipos globales exige interface y referencias
