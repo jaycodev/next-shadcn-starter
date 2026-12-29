@@ -1,10 +1,8 @@
 'use client'
 
-import { useEffect } from 'react'
-
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
-
+import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 
 export function ThemeToggle() {
@@ -20,11 +18,11 @@ export function ThemeToggle() {
     <Button
       variant="outline"
       size="icon"
-      className="rounded-full relative [&>svg]:transition-all!"
+      className="relative rounded-full [&>svg]:transition-all!"
       onClick={() => setTheme(resolvedTheme === 'light' ? 'dark' : 'light')}
     >
-      <Sun className="rotate-0 scale-100 opacity-100 dark:rotate-90 dark:scale-0 dark:opacity-0" />
-      <Moon className="absolute rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100" />
+      <Sun className="scale-100 rotate-0 opacity-100 dark:scale-0 dark:rotate-90 dark:opacity-0" />
+      <Moon className="absolute scale-0 rotate-90 opacity-0 dark:scale-100 dark:rotate-0 dark:opacity-100" />
       <span className="sr-only">Cambiar tema</span>
     </Button>
   )

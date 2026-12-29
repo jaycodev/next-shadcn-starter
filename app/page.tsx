@@ -1,11 +1,10 @@
 import { FileText } from 'lucide-react'
-
 import { Button } from '@/components/ui/button'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 
 export default function Home() {
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center px-6 py-20 gap-12 sm:px-20 overflow-x-hidden">
+    <main className="relative flex min-h-screen flex-col items-center justify-center gap-12 overflow-x-hidden px-6 py-20 sm:px-20">
       <div className="flex flex-nowrap items-center justify-center gap-8 sm:gap-12">
         <svg
           className="h-16 w-16 sm:h-20 sm:w-20"
@@ -82,18 +81,18 @@ export default function Home() {
         </svg>
       </div>
 
-      <div className="text-center max-w-xl mx-auto space-y-4">
+      <div className="mx-auto max-w-xl space-y-4 text-center">
         <h2 className="text-2xl font-bold">Welcome to your Next.js + shadcn/ui starter!</h2>
-        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300">
+        <p className="text-sm text-gray-600 sm:text-base dark:text-gray-300">
           This is a clean starter template. Start building your project by editing
-          <code className="rounded bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 font-semibold">
+          <code className="rounded bg-black/[.05] px-1 py-0.5 font-semibold dark:bg-white/[.06]">
             app/page.tsx
           </code>
           .
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-4 justify-center">
+      <div className="flex flex-wrap justify-center gap-4">
         <Button asChild>
           <a
             href="https://github.com/jaycodev/next-shadcn-starter"
@@ -101,7 +100,7 @@ export default function Home() {
             rel="noopener noreferrer"
             className="flex items-center gap-2"
           >
-            <svg fill="currentColor" viewBox="0 0 24 24" className="w-5 h-5">
+            <svg fill="currentColor" viewBox="0 0 24 24" className="h-5 w-5">
               <path
                 fillRule="evenodd"
                 clipRule="evenodd"
@@ -125,7 +124,7 @@ export default function Home() {
         </Button>
       </div>
 
-      <div className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8">
+      <div className="fixed right-4 bottom-4 sm:right-8 sm:bottom-8">
         <ThemeToggle />
       </div>
     </main>

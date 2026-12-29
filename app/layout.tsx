@@ -1,10 +1,8 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import { ThemeProvider } from 'next-themes'
+import { Inter } from 'next/font/google'
 import NextTopLoader from 'nextjs-toploader'
-
 import { ThemeScript } from '@/components/shared/theme-script'
-
 import './globals.css'
 
 const inter = Inter({
@@ -16,7 +14,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: 'Next.js + shadcn/ui Starter',
-  description: 'Starter template with Next.js 15, Tailwind CSS v4, and shadcn/ui.',
+  description: 'Starter template with Next.js 16, Tailwind CSS v4, and shadcn/ui.',
   icons: {
     icon: [
       {
