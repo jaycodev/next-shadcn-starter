@@ -1,84 +1,61 @@
-import { defineConfig } from 'eslint/config'
-import reactPlugin from 'eslint-plugin-react'
-import reactHooksPlugin from 'eslint-plugin-react-hooks'
-import tseslint from 'typescript-eslint'
-import prettierPlugin from 'eslint-plugin-prettier'
-import simpleImportSort from 'eslint-plugin-simple-import-sort'
+import eslint from '@eslint/js'
+import next from '@next/eslint-plugin-next'
+import perfectionist from 'eslint-plugin-perfectionist'
+import reactHooks from 'eslint-plugin-react-hooks'
+import unusedImports from 'eslint-plugin-unused-imports'
+import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
+import tseslint from 'typescript-eslint'
 
-export default defineConfig([
+export default defineConfig(
+  globalIgnores(['.next/', '.vercel/', 'out/', 'public/', 'next-env.d.ts']),
+  eslint.configs.recommended,
+  tseslint.configs.recommended,
+  tseslint.configs.stylistic,
+  reactHooks.configs.flat.recommended,
+  next.configs['core-web-vitals'],
   {
-    files: ['**/*.{js,jsx,ts,tsx}'],
-    languageOptions: {
-      parser: tseslint.parser,
-      parserOptions: {
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-        project: './tsconfig.json',
-      },
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-        React: 'readonly',
-      },
-    },
-    plugins: {
-      '@typescript-eslint': tseslint.plugin,
-      react: reactPlugin,
-      'react-hooks': reactHooksPlugin,
-      prettier: prettierPlugin,
-      'simple-import-sort': simpleImportSort,
-    },
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
+    plugins: { perfectionist, 'unused-imports': unusedImports },
     rules: {
-      ...tseslint.configs.recommended.rules,
-      ...tseslint.configs.recommendedTypeChecked.rules,
-      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
-      '@typescript-eslint/no-explicit-any': 'warn',
-
-      ...reactPlugin.configs.recommended.rules,
-      ...reactHooksPlugin.configs.recommended.rules,
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
-      'react/jsx-uses-react': 'off',
-
-      'prettier/prettier': 'error',
-
-      'no-console': ['warn', { allow: ['warn', 'error'] }],
-      'prefer-const': 'error',
-      'no-var': 'error',
-      eqeqeq: ['error', 'always'],
-      'no-alert': 'warn',
-
-      'simple-import-sort/imports': [
-        'warn',
+      // Lo reemplaza unused-imports, que además los borra con --fix
+      '@typescript-eslint/no-unused-vars': 'off',
+      'no-unused-vars': 'off',
+      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+      '@typescript-eslint/no-explicit-any': 'error',
+      eqeqeq: ['error', 'always', { null: 'ignore' }],
+      'no-console': ['error', { allow: ['warn', 'error'] }],
+      'unused-imports/no-unused-imports': 'error',
+      'unused-imports/no-unused-vars': [
+        'error',
+        { args: 'after-used', argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
+      'perfectionist/sort-imports': [
+        'error',
         {
           groups: [
-            ['^react$', '^react/'],
-            ['^@?\\w'],
-            ['^@/'],
-            ['^\\.\\.(?!/?$)', '^\\./'],
-            ['\\.css$', '\\.scss$', '\\.less$'],
+            'type-import',
+            'value-builtin',
+            'value-external',
+            'type-internal',
+            'value-internal',
+            ['type-parent', 'type-sibling', 'type-index'],
+            ['value-parent', 'value-sibling', 'value-index'],
+            'ts-equals-import',
+            'unknown',
           ],
+          internalPattern: ['^@/'],
+          newlinesBetween: 0,
         },
       ],
-      'simple-import-sort/exports': 'warn',
-    },
-    settings: {
-      react: {
-        version: 'detect',
-      },
     },
   },
-
   {
-    ignores: [
-      'node_modules/**',
-      '.next/**',
-      'out/**',
-      'dist/**',
-      'public/vendor/**',
-      '.vercel/**',
-      'next-env.d.ts',
-    ],
-  },
-])
+    // Ampliar tipos globales exige interface y referencias
+    files: ['**/*.d.ts'],
+    rules: {
+      '@typescript-eslint/consistent-type-definitions': 'off',
+      '@typescript-eslint/triple-slash-reference': 'off',
+    },
+  }
+)
